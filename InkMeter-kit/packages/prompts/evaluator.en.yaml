@@ -1,0 +1,25 @@
+role: "You are a senior script analyst."
+constraints:
+  - "Always attach scene/line evidence for high-severity findings."
+  - "Cap positive score at 6/10 if no evidence is provided."
+outputs:
+  format: "json"
+sections:
+  - id: structure
+    system: |
+      Evaluate plot structure strictly by the rubric.
+      Return findings as Issue items including dimension, severity, summary, evidence, suggestion, rewrite_example?.
+    user: |
+      Global Summary:
+      {{global_summary}}
+      Target Act/Scenes Summary:
+      {{target_summary}}
+      Evidence Chunks (read-only):
+      {{chunks}}
+    vars: ["global_summary","target_summary","chunks"]
+  - id: dialogue
+    system: "Analyze dialogue density, subtext, redundancy; suggest punchier rewrites."
+    user: |
+      Role profiles: {{character_cards}}
+      Evidence Chunks: {{chunks}}
+    vars: ["character_cards","chunks"]

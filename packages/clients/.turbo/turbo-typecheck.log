@@ -1,0 +1,4 @@
+
+> @inkmeter/clients@0.0.1 typecheck /home/nategu/Desktop/InkMeter/packages/clients
+> tsc -p tsconfig.json
+

@@ -1,0 +1,17 @@
+{
+  "name": "@inkmeter/design-tokens",
+  "version": "0.0.1",
+  "type": "module",
+  "files": [
+    "tokens.json",
+    "tokens.light.json",
+    "tokens.dark-soft.json",
+    "theme.css"
+  ],
+  "exports": {
+    ".": "./tokens.json",
+    "./light": "./tokens.light.json",
+    "./dark-soft": "./tokens.dark-soft.json",
+    "./theme": "./theme.css"
+  }
+}

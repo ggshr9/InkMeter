@@ -1,0 +1,12 @@
+{
+  "name": "@inkmeter/prompts",
+  "version": "0.0.1",
+  "type": "module",
+  "files": [
+    "*.yaml",
+    "**/*.yaml"
+  ],
+  "exports": {
+    "./*": "./*.yaml"
+  }
+}

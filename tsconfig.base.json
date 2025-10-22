@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2020", "DOM"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "skipLibCheck": true,
+    "strict": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "allowSyntheticDefaultImports": true,
+    "baseUrl": ".",
+    "paths": {
+      "@inkmeter/schemas": ["packages/schemas/src/index.ts"],
+      "@inkmeter/schemas/*": ["packages/schemas/src/*"],
+      "@inkmeter/clients": ["packages/clients/src/index.ts"],
+      "@inkmeter/clients/*": ["packages/clients/src/*"],
+      "@inkmeter/design-tokens": ["packages/design-tokens"],
+      "@inkmeter/prompts": ["packages/prompts"],
+      "@inkmeter/rubrics": ["packages/rubrics"],
+      "@inkmeter/samples": ["samples"],
+      "@inkmeter/samples/*": ["samples/*"]
+    }
+  }
+}

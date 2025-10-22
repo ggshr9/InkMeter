@@ -1,0 +1,47 @@
+{
+  "color": {
+    "bg": {
+      "default": "#F7F9FC",
+      "elevated": "#FFFFFF"
+    },
+    "fg": {
+      "primary": "#0B1220",
+      "muted": "#667085",
+      "brand": "#6C5CE7"
+    },
+    "accent": {
+      "gradient_from": "#6C5CE7",
+      "gradient_to": "#2ED3FA"
+    },
+    "border": {
+      "subtle": "#E6E8EC"
+    },
+    "chart": {
+      "line1": "#6C5CE7",
+      "line2": "#2ED3FA",
+      "line3": "#F59E0B"
+    }
+  },
+  "radius": {
+    "md": 12,
+    "lg": 16,
+    "xl": 20,
+    "full": 999
+  },
+  "shadow": {
+    "s": "0 1px 2px rgba(16,24,40,0.04)",
+    "m": "0 2px 8px rgba(16,24,40,0.08)",
+    "l": "0 8px 24px rgba(16,24,40,0.12)"
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32
+  },
+  "font": {
+    "sans": "Inter, system-ui, -apple-system, Segoe UI, Roboto"
+  }
+}

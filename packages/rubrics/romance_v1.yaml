@@ -1,0 +1,28 @@
+id: romance_v1
+name: 都市言情·长文·V1
+dimensions:
+  - key: chemistry
+    label: 化学反应
+    weight: 0.25
+    rubric:
+      asks:
+        - "核心CP是否通过高张力互动而非说明呈现？"
+        - "冲突来源是否健康且非误会堆砌？"
+      evidence_required: true
+  - key: character_growth
+    label: 成长弧线
+    weight: 0.20
+  - key: trope_freshness
+    label: 套路新鲜度
+    weight: 0.15
+  - key: pacing_romance
+    label: 情感推进节奏
+    weight: 0.20
+  - key: dialogue_charm
+    label: 对白魅力
+    weight: 0.10
+  - key: compliance_risk
+    label: 合规风险
+    weight: 0.10
+scoring_rules:
+  no_evidence_upper_bound: 6.0

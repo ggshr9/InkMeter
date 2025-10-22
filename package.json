@@ -1,0 +1,23 @@
+{
+  "name": "inkmeter",
+  "private": true,
+  "packageManager": "pnpm@9.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "docs"
+  ],
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.11",
+    "turbo": "^2.0.0",
+    "tsx": "^4.16.5",
+    "typescript": "^5.4.0"
+  }
+}

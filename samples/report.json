@@ -1,0 +1,116 @@
+{
+  "doc_meta": {
+    "title": "第一案",
+    "words": 118000,
+    "scenes": 86,
+    "genre": [
+      "suspense"
+    ]
+  },
+  "scores": {
+    "structure": 7.4,
+    "conflict": 7.9,
+    "characters": 7.1,
+    "pacing": 6.6,
+    "dialogue": 7.8,
+    "market_fit": 7.2,
+    "production_feasibility": 7.6,
+    "compliance_risk": 0.2
+  },
+  "issues": [
+    {
+      "id": "ISSUE-024",
+      "dimension": "structure",
+      "severity": "high",
+      "summary": "第二幕 55%-65% 缺少强驱动事件",
+      "evidence": [
+        {
+          "scene": 24,
+          "line_range": "2351-2410",
+          "quote": "……"
+        }
+      ],
+      "suggestion": "在S24引入反派主动挑衅，迫使主角做出代价高的选择。",
+      "rewrite_example": "【改写片段】……"
+    },
+    {
+      "id": "ISSUE-031",
+      "dimension": "dialogue",
+      "severity": "medium",
+      "summary": "部分对白说明性过强",
+      "evidence": [
+        {
+          "scene": 12,
+          "line_range": "1180-1205"
+        }
+      ],
+      "suggestion": "压缩信息性陈述，改为冲突性对话或动作透露信息。"
+    },
+    {
+      "id": "ISSUE-042",
+      "dimension": "consistency",
+      "severity": "low",
+      "summary": "S12 与 S47 时间线存在 1 天偏差",
+      "evidence": [
+        {
+          "scene": 47,
+          "line_range": "4760-4801"
+        }
+      ],
+      "suggestion": "统一为案发后第 3 天。"
+    }
+  ],
+  "curves": {
+    "tension": [
+      [
+        1,
+        0.2
+      ],
+      [
+        2,
+        0.35
+      ],
+      [
+        3,
+        0.8
+      ],
+      [
+        4,
+        0.6
+      ],
+      [
+        5,
+        0.9
+      ]
+    ],
+    "sentiment": [
+      [
+        1,
+        -0.1
+      ],
+      [
+        2,
+        0.2
+      ],
+      [
+        3,
+        -0.3
+      ],
+      [
+        4,
+        0.1
+      ],
+      [
+        5,
+        0.4
+      ]
+    ]
+  },
+  "character_map": [
+    {
+      "name": "夏小芸",
+      "arc": "从被动辩白到主动布局",
+      "screen_time_ratio": 0.36
+    }
+  ]
+}

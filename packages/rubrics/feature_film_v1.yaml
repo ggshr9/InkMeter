@@ -1,0 +1,28 @@
+id: feature_film_v1
+name: 院线电影·通用·V1
+dimensions:
+  - key: act_structure
+    label: 三幕结构
+    weight: 0.25
+    rubric:
+      asks:
+        - "1/4 与 1/2 与 3/4处是否有清晰节点？"
+        - "铺垫是否在结尾得到回收？"
+      evidence_required: true
+  - key: protagonist_arc
+    label: 主角弧线
+    weight: 0.20
+  - key: stakes_and_causality
+    label: 赌注与因果
+    weight: 0.20
+  - key: dialogue_subtext
+    label: 潜台词与信息经济
+    weight: 0.15
+  - key: originality_market
+    label: 原创性与市场差异
+    weight: 0.10
+  - key: production_feasibility
+    label: 制作可行性
+    weight: 0.10
+scoring_rules:
+  no_evidence_upper_bound: 6.0

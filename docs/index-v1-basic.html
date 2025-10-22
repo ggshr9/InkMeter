@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InkMeter - 剧本/长文智能评估：量表即代码 · 证据可追溯</title>
+    <meta name="description" content="Rubric-as-Code + RAG + 多代理，面向中文创作与审读">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            purple: '#6C5CE7',
+                            cyan: '#2ED3FA',
+                            amber: '#FDB022',
+                        },
+                        surface: {
+                            DEFAULT: '#F7F9FC',
+                            card: '#FFFFFF',
+                            border: '#E6E8EC',
+                        },
+                        text: {
+                            primary: '#0B1220',
+                            secondary: '#667085',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', 'PingFang SC', 'Microsoft YaHei', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-brand': 'linear-gradient(135deg, #6C5CE7 0%, #2ED3FA 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            }
+            .card-shadow-hover {
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            }
+        }
+    </style>
+</head>
+<body class="bg-surface text-text-primary antialiased">
+
+    <!-- Top Navigation -->
+    <nav class="sticky top-0 z-50 bg-surface-card border-b border-surface-border backdrop-blur-sm bg-opacity-90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-brand flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">IM</span>
+                    </div>
+                    <span class="text-xl font-semibold">InkMeter</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#features" class="text-text-secondary hover:text-text-primary transition">功能</a>
+                    <a href="#pricing" class="text-text-secondary hover:text-text-primary transition">方案</a>
+                    <a href="#faq" class="text-text-secondary hover:text-text-primary transition">FAQ</a>
+                    <a href="https://github.com/InkMeter" target="_blank" class="text-text-secondary hover:text-text-primary transition">GitHub</a>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex items-center gap-3">
+                    <a href="#apply" class="hidden sm:inline-block px-4 py-2 rounded-lg text-white bg-gradient-brand hover:opacity-90 transition font-medium">
+                        申请内测
+                    </a>
+                    <button class="md:hidden p-2" aria-label="Menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden">
+        <!-- Background Gradient -->
+        <div class="absolute inset-0 bg-gradient-to-br from-brand-purple/5 via-surface to-brand-cyan/5 pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                    剧本/长文智能评估：<br>
+                    <span class="bg-gradient-brand bg-clip-text text-transparent">量表即代码 · 证据可追溯</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-text-secondary mb-10 max-w-2xl mx-auto">
+                    Rubric-as-Code + RAG + 多代理<br>
+                    面向中文创作与审读
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#apply" class="px-8 py-4 rounded-xl text-white bg-gradient-brand hover:opacity-90 transition font-semibold text-lg card-shadow-hover">
+                        申请内测
+                    </a>
+                    <a href="#features" class="px-8 py-4 rounded-xl bg-surface-card border border-surface-border hover:border-brand-purple transition font-semibold text-lg card-shadow">
+                        查看功能
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust / Use Cases -->
+    <section class="py-16 border-t border-surface-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-center text-text-secondary mb-8 text-sm uppercase tracking-wide">适用场景</p>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 items-center justify-items-center opacity-60">
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-2 rounded-xl bg-surface-card border border-surface-border flex items-center justify-center">
+                        <span class="text-2xl">🎬</span>
+                    </div>
+                    <p class="text-sm text-text-secondary">影视公司</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-2 rounded-xl bg-surface-card border border-surface-border flex items-center justify-center">
+                        <span class="text-2xl">🎓</span>
+                    </div>
+                    <p class="text-sm text-text-secondary">院校机构</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-2 rounded-xl bg-surface-card border border-surface-border flex items-center justify-center">
+                        <span class="text-2xl">🏆</span>
+                    </div>
+                    <p class="text-sm text-text-secondary">赛事评审</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-2 rounded-xl bg-surface-card border border-surface-border flex items-center justify-center">
+                        <span class="text-2xl">✍️</span>
+                    </div>
+                    <p class="text-sm text-text-secondary">编剧创作</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-2 rounded-xl bg-surface-card border border-surface-border flex items-center justify-center">
+                        <span class="text-2xl">📖</span>
+                    </div>
+                    <p class="text-sm text-text-secondary">审读机构</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Three Core Features -->
+    <section class="py-20 bg-surface-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-12">
+                <!-- Feature 1 -->
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-brand-purple to-brand-cyan flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">与文稿对话</h3>
+                    <p class="text-text-secondary">向脚本提问、生成报告、灵感补全。中文优化的对话体验。</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-brand-purple to-brand-cyan flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">证据锚点回跳</h3>
+                    <p class="text-text-secondary">所有洞察深链到场次、行号、原文引用。可追溯、可验证。</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-brand-purple to-brand-cyan flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">从创作到制片</h3>
+                    <p class="text-text-secondary">结构/人物/对白 → 市场/可拍性/提案。全流程支持。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Explore Features -->
+    <section id="features" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">专为剧本故事构建</h2>
+                <a href="#features-detail" class="text-brand-purple hover:text-brand-cyan transition font-medium">
+                    探索全部功能 →
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature Card 1 -->
+                <div class="bg-surface-card rounded-2xl border border-surface-border p-8 card-shadow hover:card-shadow-hover transition">
+                    <div class="aspect-video bg-gradient-to-br from-brand-purple/10 to-brand-cyan/10 rounded-xl mb-6 flex items-center justify-center">
+                        <span class="text-4xl">📊</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">中文市场评估卡</h3>
+                    <p class="text-text-secondary mb-4">题材热度、竞品对比、宣发钩子分析。启发式中文市场特性评估。</p>
+                    <ul class="text-sm text-text-secondary space-y-2">
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-purple">✓</span>
+                            <span>题材趋势分析</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-purple">✓</span>
+                            <span>竞品剧本对比</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-purple">✓</span>
+                            <span>营销点提炼</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Feature Card 2 -->
+                <div class="bg-surface-card rounded-2xl border border-surface-border p-8 card-shadow hover:card-shadow-hover transition">
+                    <div class="aspect-video bg-gradient-to-br from-brand-purple/10 to-brand-cyan/10 rounded-xl mb-6 flex items-center justify-center">
+                        <span class="text-4xl">🏗️</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">故事架构解析</h3>
+                    <p class="text-text-secondary mb-4">三幕结构、转折点、铺垫回收、版本组织。深度结构分析。</p>
+                    <ul class="text-sm text-text-secondary space-y-2">
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-purple">✓</span>
+                            <span>三幕/五幕识别</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-purple">✓</span>
+                            <span>转折点标注</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-purple">✓</span>
+                            <span>版本对比</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Feature Card 3 -->
+                <div class="bg-surface-card rounded-2xl border border-surface-border p-8 card-shadow hover:card-shadow-hover transition">
+                    <div class="aspect-video bg-gradient-to-br from-brand-purple/10 to-brand-cyan/10 rounded-xl mb-6 flex items-center justify-center">
+                        <span class="text-4xl">🧠</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">深度上下文理解</h3>
+                    <p class="text-text-secondary mb-4">角色弧线、口吻一致性、场景拆解。语义级别的剧本理解。</p>
+                    <ul class="text-sm text-text-secondary space-y-2">
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-purple">✓</span>
+                            <span>人物成长曲线</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-purple">✓</span>
+                            <span>对白风格检查</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-purple">✓</span>
+                            <span>场景节奏分析</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why InkMeter -->
+    <section class="py-20 bg-surface-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">为什么选择 InkMeter</h2>
+                <p class="text-xl text-text-secondary">差异化的技术优势与本土化特性</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Differentiator 1 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-brand-purple/10 to-brand-cyan/10 flex items-center justify-center">
+                        <span class="text-3xl">📝</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Rubric-as-Code</h3>
+                    <p class="text-sm text-text-secondary">量表文件化、版本留痕<br>无证据上限 6/10</p>
+                </div>
+
+                <!-- Differentiator 2 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-brand-purple/10 to-brand-cyan/10 flex items-center justify-center">
+                        <span class="text-3xl">🔒</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">私有化优先</h3>
+                    <p class="text-sm text-text-secondary">内网部署、访问审计<br>不用于 AI 训练</p>
+                </div>
+
+                <!-- Differentiator 3 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-brand-purple/10 to-brand-cyan/10 flex items-center justify-center">
+                        <span class="text-3xl">🇨🇳</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">中文合规模块</h3>
+                    <p class="text-sm text-text-secondary">地域/未成年人/医疗<br>敏感库与人审入口</p>
+                </div>
+
+                <!-- Differentiator 4 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-brand-purple/10 to-brand-cyan/10 flex items-center justify-center">
+                        <span class="text-3xl">🔄</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">闭环工作流</h3>
+                    <p class="text-sm text-text-secondary">证据→改写→差分回滚<br>完整创作循环</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sample Report -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">样例报告结构</h2>
+                <p class="text-xl text-text-secondary">完整、专业的评估输出</p>
+            </div>
+
+            <div class="bg-surface-card rounded-2xl border border-surface-border p-8 md:p-12 card-shadow max-w-4xl mx-auto">
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4 pb-6 border-b border-surface-border">
+                        <div class="w-8 h-8 rounded-lg bg-brand-purple/10 flex items-center justify-center flex-shrink-0">
+                            <span class="text-brand-purple font-bold">1</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-1">Logline / 一句话梗概</h3>
+                            <p class="text-text-secondary text-sm">提炼核心冲突与情感钩子</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 pb-6 border-b border-surface-border">
+                        <div class="w-8 h-8 rounded-lg bg-brand-purple/10 flex items-center justify-center flex-shrink-0">
+                            <span class="text-brand-purple font-bold">2</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-1">Summary / 剧情概要</h3>
+                            <p class="text-text-secondary text-sm">分幕总结，关键转折点标注</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 pb-6 border-b border-surface-border">
+                        <div class="w-8 h-8 rounded-lg bg-brand-purple/10 flex items-center justify-center flex-shrink-0">
+                            <span class="text-brand-purple font-bold">3</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-1">Evaluation / 量表评分</h3>
+                            <p class="text-text-secondary text-sm">结构、人物、对白、节奏 - 带证据锚点</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 pb-6 border-b border-surface-border">
+                        <div class="w-8 h-8 rounded-lg bg-brand-purple/10 flex items-center justify-center flex-shrink-0">
+                            <span class="text-brand-purple font-bold">4</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-1">Market Potential / 市场潜力</h3>
+                            <p class="text-text-secondary text-sm">中文市场题材热度、竞品、受众定位</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 pb-6 border-b border-surface-border">
+                        <div class="w-8 h-8 rounded-lg bg-brand-purple/10 flex items-center justify-center flex-shrink-0">
+                            <span class="text-brand-purple font-bold">5</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-1">Production Feasibility / 可拍性</h3>
+                            <p class="text-text-secondary text-sm">预算估算、排期、技术难点</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-lg bg-brand-purple/10 flex items-center justify-center flex-shrink-0">
+                            <span class="text-brand-purple font-bold">6</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-1">Characters / 人物表</h3>
+                            <p class="text-text-secondary text-sm">主要角色弧线、关系图谱、选角建议</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 pt-8 border-t border-surface-border text-center">
+                    <a href="#apply" class="inline-block px-6 py-3 rounded-lg bg-gradient-brand text-white font-medium hover:opacity-90 transition">
+                        查看完整样例
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Banner -->
+    <section class="py-16 bg-gradient-to-r from-brand-purple/5 to-brand-cyan/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="flex-1">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-3">默认隐私优先</h2>
+                    <p class="text-text-secondary text-lg">
+                        您的剧本是最宝贵的知识产权。企业级安全、默认隐私、完全透明。
+                    </p>
+                </div>
+                <div class="flex gap-4 flex-wrap justify-center">
+                    <div class="px-4 py-2 rounded-lg bg-surface-card border border-surface-border text-sm">
+                        <span class="font-semibold">✓</span> 不用于训练
+                    </div>
+                    <div class="px-4 py-2 rounded-lg bg-surface-card border border-surface-border text-sm">
+                        <span class="font-semibold">✓</span> GDPR/CCPA
+                    </div>
+                    <div class="px-4 py-2 rounded-lg bg-surface-card border border-surface-border text-sm">
+                        <span class="font-semibold">✓</span> 访问审计
+                    </div>
+                    <div class="px-4 py-2 rounded-lg bg-surface-card border border-surface-border text-sm">
+                        <span class="font-semibold">✓</span> 本地部署
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing (Placeholder) -->
+    <section id="pricing" class="py-20 bg-surface-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">灵活的定价方案</h2>
+                <p class="text-xl text-text-secondary">内测期间限时免费</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Basic -->
+                <div class="bg-surface rounded-2xl border border-surface-border p-8">
+                    <h3 class="text-xl font-semibold mb-2">单次评估</h3>
+                    <p class="text-text-secondary mb-6 text-sm">快速体验完整流程</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">¥99</span>
+                        <span class="text-text-secondary">/次</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 text-sm">
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-purple">✓</span>
+                            <span>完整报告生成</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-purple">✓</span>
+                            <span>7天访问权限</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-purple">✓</span>
+                            <span>PDF 导出</span>
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 rounded-lg border border-surface-border hover:border-brand-purple transition font-medium">
+                        内测中
+                    </button>
+                </div>
+
+                <!-- Professional -->
+                <div class="bg-gradient-brand text-white rounded-2xl p-8 relative transform scale-105">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-brand-amber text-text-primary rounded-full text-xs font-semibold">
+                        推荐
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">专业版</h3>
+                    <p class="opacity-90 mb-6 text-sm">团队协作与批量处理</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">¥599</span>
+                        <span class="opacity-90">/月</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 text-sm opacity-90">
+                        <li class="flex items-start gap-2">
+                            <span>✓</span>
+                            <span>10 剧本/月</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span>✓</span>
+                            <span>团队协作空间</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span>✓</span>
+                            <span>API 接入</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span>✓</span>
+                            <span>优先支持</span>
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 rounded-lg bg-white text-brand-purple hover:bg-opacity-90 transition font-medium">
+                        申请内测
+                    </button>
+                </div>
+
+                <!-- Enterprise -->
+                <div class="bg-surface rounded-2xl border border-surface-border p-8">
+                    <h3 class="text-xl font-semibold mb-2">企业版</h3>
+                    <p class="text-text-secondary mb-6 text-sm">私有部署与定制服务</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">定制</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 text-sm">
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-purple">✓</span>
+                            <span>无限评估量</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-purple">✓</span>
+                            <span>本地/私有云部署</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-purple">✓</span>
+                            <span>SSO/SCIM</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-purple">✓</span>
+                            <span>定制量表训练</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-purple">✓</span>
+                            <span>专属技术支持</span>
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 rounded-lg border border-surface-border hover:border-brand-purple transition font-medium">
+                        联系我们
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">常见问题</h2>
+            </div>
+
+            <div class="space-y-6">
+                <details class="bg-surface-card rounded-xl border border-surface-border p-6 group">
+                    <summary class="font-semibold cursor-pointer list-none flex justify-between items-center">
+                        <span>处理一个剧本需要多长时间?</span>
+                        <span class="text-brand-purple group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <p class="mt-4 text-text-secondary">
+                        标准长度剧本(90-120页)通常在 3-5 分钟内完成初步评估。完整报告生成(含深度分析)约需 10-15 分钟。批量处理可并发执行。
+                    </p>
+                </details>
+
+                <details class="bg-surface-card rounded-xl border border-surface-border p-6 group">
+                    <summary class="font-semibold cursor-pointer list-none flex justify-between items-center">
+                        <span>支持哪些格式?</span>
+                        <span class="text-brand-purple group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <p class="mt-4 text-text-secondary">
+                        支持 PDF、Final Draft(.fdx)、Fountain、纯文本等主流格式。中文剧本格式(分场/分镜)完全兼容。
+                    </p>
+                </details>
+
+                <details class="bg-surface-card rounded-xl border border-surface-border p-6 group">
+                    <summary class="font-semibold cursor-pointer list-none flex justify-between items-center">
+                        <span>评估准确度如何保证?</span>
+                        <span class="text-brand-purple group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <p class="mt-4 text-text-secondary">
+                        Rubric-as-Code 确保评分标准可审计、可调整。所有结论均附证据锚点,可回溯原文验证。企业版支持人审介入与量表定制。
+                    </p>
+                </details>
+
+                <details class="bg-surface-card rounded-xl border border-surface-border p-6 group">
+                    <summary class="font-semibold cursor-pointer list-none flex justify-between items-center">
+                        <span>数据安全如何保障?</span>
+                        <span class="text-brand-purple group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <p class="mt-4 text-text-secondary">
+                        默认不用于 AI 训练。传输加密、静态加密、访问审计。企业版支持本地/私有云部署,数据完全自主可控。符合 GDPR/CCPA 合规要求。
+                    </p>
+                </details>
+
+                <details class="bg-surface-card rounded-xl border border-surface-border p-6 group">
+                    <summary class="font-semibold cursor-pointer list-none flex justify-between items-center">
+                        <span>如何申请内测?</span>
+                        <span class="text-brand-purple group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <p class="mt-4 text-text-secondary">
+                        点击页面顶部/底部"申请内测"按钮,填写简单问卷。我们将在 3 个工作日内发送邀请码。内测期间核心功能完全免费。
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section id="apply" class="py-20 bg-gradient-brand text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">开始使用 InkMeter</h2>
+            <p class="text-xl opacity-90 mb-10">
+                加入内测,体验剧本评估的新范式
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="mailto:hello@inkmeter.ai?subject=内测申请" class="px-8 py-4 rounded-xl bg-white text-brand-purple hover:bg-opacity-90 transition font-semibold text-lg card-shadow-hover">
+                    申请内测
+                </a>
+                <a href="https://github.com/InkMeter" target="_blank" class="px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur transition font-semibold text-lg">
+                    查看 GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-surface-card border-t border-surface-border py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-brand flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">IM</span>
+                        </div>
+                        <span class="text-xl font-semibold">InkMeter</span>
+                    </div>
+                    <p class="text-text-secondary text-sm">
+                        量表即代码 · 证据可追溯<br>
+                        中文剧本智能评估引擎
+                    </p>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h3 class="font-semibold mb-3">产品</h3>
+                    <ul class="space-y-2 text-sm text-text-secondary">
+                        <li><a href="#features" class="hover:text-brand-purple transition">功能</a></li>
+                        <li><a href="#pricing" class="hover:text-brand-purple transition">定价</a></li>
+                        <li><a href="#faq" class="hover:text-brand-purple transition">FAQ</a></li>
+                        <li><a href="#" class="hover:text-brand-purple transition">路线图</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold mb-3">资源</h3>
+                    <ul class="space-y-2 text-sm text-text-secondary">
+                        <li><a href="#" class="hover:text-brand-purple transition">文档</a></li>
+                        <li><a href="https://github.com/InkMeter" target="_blank" class="hover:text-brand-purple transition">GitHub</a></li>
+                        <li><a href="#" class="hover:text-brand-purple transition">API</a></li>
+                        <li><a href="#" class="hover:text-brand-purple transition">博客</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold mb-3">法律</h3>
+                    <ul class="space-y-2 text-sm text-text-secondary">
+                        <li><a href="#" class="hover:text-brand-purple transition">隐私政策</a></li>
+                        <li><a href="#" class="hover:text-brand-purple transition">服务条款</a></li>
+                        <li><a href="#" class="hover:text-brand-purple transition">安全</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-surface-border flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-text-secondary">
+                <p>© 2025 InkMeter. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <a href="mailto:hello@inkmeter.ai" class="hover:text-brand-purple transition">hello@inkmeter.ai</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Smooth scroll script -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>定价方案 - InkMeter</title>
+    <meta name="description" content="选择适合您的 InkMeter 套餐">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        @layer utilities {
+            .btn-primary {
+                @apply px-6 py-3 bg-black text-white rounded-lg font-medium hover:bg-gray-800 transition-all duration-200;
+            }
+            .btn-secondary {
+                @apply px-6 py-3 bg-white text-black border-2 border-black rounded-lg font-medium hover:bg-gray-50 transition-all duration-200;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-black antialiased font-sans">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="/" class="flex items-center gap-3 hover:opacity-80 transition">
+                    <div class="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">IM</span>
+                    </div>
+                    <span class="text-lg font-semibold">InkMeter</span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="pricing.html" class="text-black font-medium">定价</a>
+                    <a href="features.html" class="text-gray-600 hover:text-black transition">功能</a>
+                    <a href="faq.html" class="text-gray-600 hover:text-black transition">FAQ</a>
+                    <a href="https://github.com/InkMeter" target="_blank" class="text-gray-600 hover:text-black transition">GitHub</a>
+                </div>
+
+                <!-- CTA -->
+                <div class="flex items-center gap-3">
+                    <a href="#apply" class="text-gray-600 hover:text-black transition text-sm font-medium hidden sm:block">登录</a>
+                    <a href="#apply" class="btn-primary text-sm">开始使用</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-20 pb-32">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Header -->
+            <div class="text-center mb-20">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6">定价方案</h1>
+                <p class="text-xl text-gray-600">选择适合当下的套餐，随时升级</p>
+            </div>
+
+            <!-- Pricing Cards -->
+            <div class="grid md:grid-cols-3 gap-8 mb-20">
+
+                <!-- 单次购买 -->
+                <div class="border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-shadow duration-300">
+                    <div class="mb-6">
+                        <div class="flex items-start gap-3 mb-4">
+                            <svg class="w-8 h-8 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                            <div>
+                                <h3 class="text-2xl font-bold">单个剧本</h3>
+                                <p class="text-gray-600">一次性付费，无需订阅</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <span class="text-5xl font-bold">¥199</span>
+                    </div>
+
+                    <button class="w-full btn-primary mb-8">立即开始</button>
+
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-black mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">与剧本对话</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-black mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">下载评估报告</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-black mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">证据级锚定</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 基础版 -->
+                <div class="border-2 border-black rounded-2xl p-8 relative shadow-xl">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-black text-white px-4 py-1 rounded-full text-sm font-medium">
+                        最受欢迎
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="flex items-start gap-3 mb-4">
+                            <svg class="w-8 h-8 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                            </svg>
+                            <div>
+                                <h3 class="text-2xl font-bold">基础版</h3>
+                                <p class="text-gray-600">适合活跃编剧</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-2">
+                        <span class="text-5xl font-bold">¥399</span>
+                        <span class="text-gray-600">/月</span>
+                    </div>
+                    <p class="text-gray-600 mb-6">每月 5 个剧本</p>
+
+                    <button class="w-full btn-primary mb-8">订阅</button>
+
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-black mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">更多对话用量</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-black mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">下载评估报告</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-black mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">可分享链接</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-black mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <div>
+                                <span class="text-gray-700 font-medium">AI 工具包</span>
+                                <ul class="ml-4 mt-2 space-y-1 text-sm text-gray-600">
+                                    <li>• 一键生成预算</li>
+                                    <li>• 营销策略</li>
+                                    <li>• 故事梗概</li>
+                                    <li>• 更多...</li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 专业版 -->
+                <div class="border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-shadow duration-300">
+                    <div class="mb-6">
+                        <div class="flex items-start gap-3 mb-4">
+                            <svg class="w-8 h-8 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                            <div>
+                                <h3 class="text-2xl font-bold">专业版</h3>
+                                <p class="text-gray-600">适合制片方与经纪人</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-2">
+                        <span class="text-5xl font-bold">¥999</span>
+                        <span class="text-gray-600">/月</span>
+                    </div>
+                    <p class="text-gray-600 mb-6">每月 20 个剧本</p>
+
+                    <button class="w-full btn-primary mb-8">订阅</button>
+
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-black mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">基础版 10 倍对话用量</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-black mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">包含基础版所有功能</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-black mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">优先技术支持</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-black mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-700">API 访问</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Enterprise -->
+            <div class="bg-gray-50 border border-gray-200 rounded-2xl p-12 mb-20">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+                    <div class="flex items-start gap-6">
+                        <svg class="w-12 h-12 text-black flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                        <div>
+                            <h3 class="text-3xl font-bold mb-3">需要更多灵活性？</h3>
+                            <p class="text-gray-600 text-lg">
+                                用量计费方案、SSO 单点登录、独立基础设施、定制化条款
+                            </p>
+                        </div>
+                    </div>
+                    <button class="btn-primary whitespace-nowrap px-8">联系销售</button>
+                </div>
+            </div>
+
+            <!-- Custom Service - 定制量表服务 -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-shadow duration-300">
+                    <div class="flex items-start gap-4 mb-6">
+                        <svg class="w-10 h-10 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                        </svg>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-3">定制量表服务</h3>
+                            <p class="text-gray-600 mb-6">
+                                为您的机构定制专属 Rubric-as-Code 评分标准，支持版本控制与团队协同
+                            </p>
+                            <ul class="space-y-3 mb-6">
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-black mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>专家顾问协助设计</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-black mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>YAML 文件交付</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-black mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>团队培训与文档</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-sm text-gray-600 mb-1">起步价</div>
+                            <div class="text-3xl font-bold">¥9,999</div>
+                        </div>
+                        <button class="btn-secondary">咨询详情</button>
+                    </div>
+                </div>
+
+                <!-- Private Deployment -->
+                <div class="border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-shadow duration-300">
+                    <div class="flex items-start gap-4 mb-6">
+                        <svg class="w-10 h-10 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/>
+                        </svg>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-3">私有化部署</h3>
+                            <p class="text-gray-600 mb-6">
+                                内网部署、数据自主、完全可控，满足合规与安全要求
+                            </p>
+                            <ul class="space-y-3 mb-6">
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-black mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>本地/云端部署</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-black mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>访问审计与权限管理</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-black mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>技术支持与更新</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-sm text-gray-600 mb-1">联系报价</div>
+                            <div class="text-3xl font-bold">定制</div>
+                        </div>
+                        <button class="btn-secondary">联系销售</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">IM</span>
+                        </div>
+                        <span class="text-lg font-semibold">InkMeter</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                        中文剧本智能评估引擎
+                    </p>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h3 class="font-semibold mb-4">产品</h3>
+                    <ul class="space-y-3 text-sm text-gray-600">
+                        <li><a href="features.html" class="hover:text-black transition">功能</a></li>
+                        <li><a href="pricing.html" class="hover:text-black transition">定价</a></li>
+                        <li><a href="faq.html" class="hover:text-black transition">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold mb-4">资源</h3>
+                    <ul class="space-y-3 text-sm text-gray-600">
+                        <li><a href="#" class="hover:text-black transition">文档</a></li>
+                        <li><a href="https://github.com/InkMeter" target="_blank" class="hover:text-black transition">GitHub</a></li>
+                        <li><a href="#" class="hover:text-black transition">API</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold mb-4">法律</h3>
+                    <ul class="space-y-3 text-sm text-gray-600">
+                        <li><a href="#" class="hover:text-black transition">隐私政策</a></li>
+                        <li><a href="#" class="hover:text-black transition">服务条款</a></li>
+                        <li><a href="#" class="hover:text-black transition">安全</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-600">
+                <p>© 2025 InkMeter. All rights reserved.</p>
+                <a href="mailto:hello@inkmeter.ai" class="hover:text-black transition">hello@inkmeter.ai</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

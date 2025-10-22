@@ -1,0 +1,32 @@
+id: tv_crime_v1
+name: 悬疑刑侦·长剧·V1
+dimensions:
+  - key: structure
+    label: 剧情结构
+    weight: 0.2
+    rubric:
+      asks:
+        - "三幕/五幕是否完备？45%-55%是否有强转折？"
+        - "铺垫是否在结尾回收？"
+      evidence_required: true
+  - key: conflict
+    label: 冲突驱动
+    weight: 0.2
+  - key: characters
+    label: 人物塑造
+    weight: 0.2
+  - key: dialogue
+    label: 对白质量
+    weight: 0.2
+  - key: market_fit
+    label: 市场匹配
+    weight: 0.1
+  - key: production_feasibility
+    label: 可拍性
+    weight: 0.1
+scoring_rules:
+  no_evidence_upper_bound: 6.0
+  severity_thresholds:
+    high: 0.7
+    medium: 0.4
+    low: 0.2

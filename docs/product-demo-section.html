@@ -1,0 +1,406 @@
+<!-- ========================================
+     产品演示区块 - Prescene 风格
+     可插入到 InkMeter 主页
+     ======================================== -->
+
+<!-- 1. 产品截图演示 - 聊天界面展示 -->
+<section class="py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <!-- 左侧：文字说明 -->
+            <div class="order-2 lg:order-1">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+                    与剧本对话，<br>即刻获得洞察
+                </h2>
+                <p class="text-xl text-gray-600 leading-relaxed">
+                    向您的剧本提问，InkMeter 基于完整文本上下文，<br>
+                    为您生成结构分析、人物弧光、市场评估。<br>
+                    每个洞察都锚定到具体场次与行号。
+                </p>
+            </div>
+
+            <!-- 右侧：产品截图（堆叠效果） -->
+            <div class="order-1 lg:order-2 relative">
+                <!-- 背景装饰 -->
+                <div class="absolute inset-0 bg-gradient-to-br from-purple-100 to-cyan-100 rounded-3xl transform rotate-3 opacity-20"></div>
+
+                <!-- 主截图容器 -->
+                <div class="relative">
+                    <!-- 后层截图 - 模拟界面 3 -->
+                    <div class="absolute -right-4 -top-4 w-full h-full bg-white rounded-2xl shadow-2xl transform rotate-2 opacity-40 border border-gray-200"></div>
+
+                    <!-- 中层截图 - 模拟界面 2 -->
+                    <div class="absolute -right-2 -top-2 w-full h-full bg-white rounded-2xl shadow-xl transform rotate-1 opacity-70 border border-gray-200"></div>
+
+                    <!-- 前层截图 - 主界面演示 -->
+                    <div class="relative bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
+                        <!-- 模拟聊天界面 -->
+                        <div class="p-6 bg-gradient-to-br from-gray-50 to-white">
+                            <!-- 标题栏 -->
+                            <div class="flex items-center gap-3 mb-6 pb-4 border-b border-gray-200">
+                                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-cyan-500 flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">IM</span>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-gray-900">《时光倒流》剧本分析</div>
+                                    <div class="text-sm text-gray-500">120 页 · 15 个角色 · 128 场次</div>
+                                </div>
+                            </div>
+
+                            <!-- 对话示例 -->
+                            <div class="space-y-4">
+                                <!-- 用户问题 -->
+                                <div class="flex justify-end">
+                                    <div class="bg-purple-500 text-white px-4 py-3 rounded-2xl rounded-tr-sm max-w-sm">
+                                        这个剧本的三幕结构完整吗？
+                                    </div>
+                                </div>
+
+                                <!-- AI 回答 -->
+                                <div class="flex justify-start">
+                                    <div class="bg-gray-100 text-gray-900 px-4 py-3 rounded-2xl rounded-tl-sm max-w-lg">
+                                        <p class="mb-3">✅ <strong>三幕结构完整</strong> (评分: 8.5/10)</p>
+
+                                        <div class="space-y-2 text-sm">
+                                            <div class="flex items-start gap-2">
+                                                <span class="text-purple-500">▸</span>
+                                                <div>
+                                                    <strong>第一幕</strong> (0-15%): 主角出场于 <span class="underline decoration-purple-500 cursor-pointer">场景 3</span>，日常世界建立完整
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-2">
+                                                <span class="text-cyan-500">▸</span>
+                                                <div>
+                                                    <strong>激励事件</strong> (12%): <span class="underline decoration-cyan-500 cursor-pointer">场景 18</span> - 发现时光机器
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-2">
+                                                <span class="text-purple-500">▸</span>
+                                                <div>
+                                                    <strong>第二幕</strong>: 对抗升级，转折点于 <span class="underline decoration-purple-500 cursor-pointer">场景 76</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mt-3 pt-3 border-t border-gray-200 text-xs text-gray-500">
+                                            💡 所有证据可点击跳转到原文
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 用户追问 -->
+                                <div class="flex justify-end">
+                                    <div class="bg-purple-500 text-white px-4 py-3 rounded-2xl rounded-tr-sm max-w-sm">
+                                        主角的弧光完整吗？
+                                    </div>
+                                </div>
+
+                                <!-- 打字中提示 -->
+                                <div class="flex justify-start">
+                                    <div class="bg-gray-100 px-4 py-3 rounded-2xl rounded-tl-sm">
+                                        <div class="flex items-center gap-1">
+                                            <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                                            <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s;"></div>
+                                            <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.4s;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- 2. 功能特性展示 - 分屏对比 -->
+<section class="py-32 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <!-- 左侧：产品截图 -->
+            <div class="relative">
+                <!-- 模拟证据回跳界面 -->
+                <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
+                    <div class="p-6">
+                        <!-- 工具栏 -->
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-gray-200">
+                            <div class="text-sm font-semibold text-gray-900">证据回跳 - 场景 76</div>
+                            <div class="flex items-center gap-2">
+                                <button class="px-3 py-1 text-xs bg-purple-100 text-purple-700 rounded-lg hover:bg-purple-200">
+                                    ← 上一个
+                                </button>
+                                <button class="px-3 py-1 text-xs bg-purple-100 text-purple-700 rounded-lg hover:bg-purple-200">
+                                    下一个 →
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 剧本内容 -->
+                        <div class="space-y-3 font-mono text-sm">
+                            <div class="text-gray-400">74  INT. 实验室 - 深夜</div>
+                            <div class="text-gray-400">75</div>
+                            <div class="bg-yellow-100 border-l-4 border-yellow-500 pl-3 py-2 text-gray-900">
+                                <div class="flex items-start gap-2">
+                                    <span class="text-yellow-600 font-bold">76</span>
+                                    <div>
+                                        <div class="font-semibold mb-1">李明</div>
+                                        <div>（盯着屏幕上的数据）不对...这个时间线已经</div>
+                                        <div>无法修复了。我们必须回到起点。</div>
+
+                                        <div class="mt-3 pt-3 border-t border-yellow-300">
+                                            <div class="flex items-center gap-2 text-xs">
+                                                <span class="px-2 py-0.5 bg-purple-500 text-white rounded">转折点</span>
+                                                <span class="px-2 py-0.5 bg-cyan-500 text-white rounded">人物成长</span>
+                                                <span class="text-gray-600">被 3 个洞察引用</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-gray-400">77</div>
+                            <div class="text-gray-400">78  张华抬起头，眼神坚定。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：文字说明 -->
+            <div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+                    直达源头，<br>证据级锚定
+                </h2>
+                <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                    每个分析洞察都深度链接到场次、角色、台词。<br>
+                    点击即可回跳到剧本原文，验证 AI 的判断依据。<br>
+                    <strong class="text-gray-900">无证据上限 6/10</strong> - 这是刚性评分。
+                </p>
+
+                <div class="space-y-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-4 h-4 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-900 mb-1">场次级精度</div>
+                            <div class="text-gray-600 text-sm">定位到具体场次与行号，不再是模糊描述</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-cyan-100 flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-4 h-4 text-cyan-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-900 mb-1">可验证性</div>
+                            <div class="text-gray-600 text-sm">所有洞察都可回溯验证，避免 AI 幻觉</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-4 h-4 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-900 mb-1">刚性评分</div>
+                            <div class="text-gray-600 text-sm">有证据才能高分，确保评估标准一致</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- 3. 客户推荐语轮播 - Prescene 风格 -->
+<section class="py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+                来自创作者与制片方的反馈
+            </h2>
+            <p class="text-xl text-gray-600">
+                真实结果来自工作室、编剧、院校使用 InkMeter
+            </p>
+        </div>
+
+        <!-- 推荐语卡片网格 -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- 推荐语 1 -->
+            <div class="bg-white border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-shadow">
+                <div class="flex items-center gap-1 mb-4">
+                    <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                    <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                    <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                    <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                    <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                </div>
+                <p class="text-gray-700 mb-6 leading-relaxed">
+                    "InkMeter 的证据锚定功能让我们的初筛效率提升了 <strong>10 倍</strong>。每个评分都能追溯到具体场次，审核团队非常信任这个结果。"
+                </p>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-cyan-500 flex items-center justify-center text-white font-bold">
+                        李
+                    </div>
+                    <div>
+                        <div class="font-semibold text-gray-900">李明</div>
+                        <div class="text-sm text-gray-500">制片总监，星河影业</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 推荐语 2 -->
+            <div class="bg-white border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-shadow">
+                <div class="flex items-center gap-1 mb-4">
+                    <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                    <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                    <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                    <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                    <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                </div>
+                <p class="text-gray-700 mb-6 leading-relaxed">
+                    "作为编剧，我最看重的是它能帮我<strong>客观评估每一稿的改动</strong>。版本对比功能让我清楚知道哪些地方真正改善了。"
+                </p>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-cyan-500 flex items-center justify-center text-white font-bold">
+                        王
+                    </div>
+                    <div>
+                        <div class="font-semibold text-gray-900">王晓雨</div>
+                        <div class="text-sm text-gray-500">编剧，九天工作室</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 推荐语 3 -->
+            <div class="bg-white border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-shadow">
+                <div class="flex items-center gap-1 mb-4">
+                    <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                    <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                    <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                    <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                    <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                </div>
+                <p class="text-gray-700 mb-6 leading-relaxed">
+                    "我们用 InkMeter 来辅助学生作业评审。<strong>标准化量表</strong>确保了评分公平，同时每位学生都能得到详细反馈。"
+                </p>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-cyan-500 flex items-center justify-center text-white font-bold">
+                        张
+                    </div>
+                    <div>
+                        <div class="font-semibold text-gray-900">张教授</div>
+                        <div class="text-sm text-gray-500">北京电影学院</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- 4. Marquee Logo 滚动 - 客户信任 -->
+<section class="py-16 bg-gray-50 border-y border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-center text-sm text-gray-500 mb-8 uppercase tracking-widest font-semibold">
+            受信任于
+        </p>
+
+        <!-- Logo 滚动容器 -->
+        <div class="relative overflow-hidden">
+            <div class="flex animate-marquee gap-16">
+                <!-- 客户 Logo 占位（实际使用时替换为真实 Logo 图片） -->
+                <div class="flex-shrink-0 w-32 h-16 bg-gray-200 rounded-lg flex items-center justify-center text-gray-400 font-bold">
+                    星河影业
+                </div>
+                <div class="flex-shrink-0 w-32 h-16 bg-gray-200 rounded-lg flex items-center justify-center text-gray-400 font-bold">
+                    九天工作室
+                </div>
+                <div class="flex-shrink-0 w-32 h-16 bg-gray-200 rounded-lg flex items-center justify-center text-gray-400 font-bold">
+                    北京电影学院
+                </div>
+                <div class="flex-shrink-0 w-32 h-16 bg-gray-200 rounded-lg flex items-center justify-center text-gray-400 font-bold">
+                    华语剧本大赛
+                </div>
+                <div class="flex-shrink-0 w-32 h-16 bg-gray-200 rounded-lg flex items-center justify-center text-gray-400 font-bold">
+                    光影传媒
+                </div>
+
+                <!-- 重复一份用于无缝滚动 -->
+                <div class="flex-shrink-0 w-32 h-16 bg-gray-200 rounded-lg flex items-center justify-center text-gray-400 font-bold">
+                    星河影业
+                </div>
+                <div class="flex-shrink-0 w-32 h-16 bg-gray-200 rounded-lg flex items-center justify-center text-gray-400 font-bold">
+                    九天工作室
+                </div>
+                <div class="flex-shrink-0 w-32 h-16 bg-gray-200 rounded-lg flex items-center justify-center text-gray-400 font-bold">
+                    北京电影学院
+                </div>
+                <div class="flex-shrink-0 w-32 h-16 bg-gray-200 rounded-lg flex items-center justify-center text-gray-400 font-bold">
+                    华语剧本大赛
+                </div>
+                <div class="flex-shrink-0 w-32 h-16 bg-gray-200 rounded-lg flex items-center justify-center text-gray-400 font-bold">
+                    光影传媒
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Marquee 动画样式 -->
+<style>
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-marquee {
+    animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+    animation-play-state: paused;
+}
+</style>

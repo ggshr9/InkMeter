@@ -1,0 +1,652 @@
+<!-- ========================================
+     新增内容模块 - 插入到 V3 版本
+     ======================================== -->
+
+<!-- 功能演示区块 - 插入在"三核心能力"之后 -->
+<section class="py-32 bg-surface-card relative overflow-hidden">
+    <div class="absolute inset-0 pattern-grid opacity-30"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-20">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">实际运作方式</h2>
+            <p class="text-xl text-text-secondary">三步完成剧本评估</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-12">
+            <!-- Step 1 -->
+            <div class="relative">
+                <div class="absolute -top-4 left-8 w-12 h-12 rounded-full bg-gradient-brand flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                    1
+                </div>
+                <div class="feature-card pt-12">
+                    <h3 class="text-2xl font-bold mb-4">上传剧本</h3>
+                    <p class="text-text-secondary mb-6">
+                        支持 PDF、Final Draft(.fdx)、Fountain、纯文本等格式
+                    </p>
+                    <!-- Code preview -->
+                    <div class="bg-gray-900 rounded-xl p-4 text-sm font-mono overflow-x-auto">
+                        <div class="text-green-400"># 命令行上传</div>
+                        <div class="text-white">$ inkmeter upload script.pdf</div>
+                        <div class="text-gray-400">✓ 解析场次: 128 场</div>
+                        <div class="text-gray-400">✓ 提取角色: 15 人</div>
+                        <div class="text-gray-400">✓ 分析对白: 3,247 行</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="relative">
+                <div class="absolute -top-4 left-8 w-12 h-12 rounded-full bg-gradient-brand flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                    2
+                </div>
+                <div class="feature-card pt-12">
+                    <h3 class="text-2xl font-bold mb-4">AI 引擎分析</h3>
+                    <p class="text-text-secondary mb-6">
+                        多代理协同、RAG 检索、量表刚性评分
+                    </p>
+                    <!-- Process diagram -->
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 p-3 bg-gradient-to-r from-brand-purple/5 to-transparent rounded-lg">
+                            <div class="w-8 h-8 rounded-lg bg-brand-purple/10 flex items-center justify-center">
+                                <span class="text-brand-purple">📖</span>
+                            </div>
+                            <div class="text-sm">
+                                <div class="font-semibold">RAG 检索</div>
+                                <div class="text-text-secondary text-xs">定位关键场次与对白</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-gradient-to-r from-brand-cyan/5 to-transparent rounded-lg">
+                            <div class="w-8 h-8 rounded-lg bg-brand-cyan/10 flex items-center justify-center">
+                                <span class="text-brand-cyan">🤖</span>
+                            </div>
+                            <div class="text-sm">
+                                <div class="font-semibold">多代理分析</div>
+                                <div class="text-text-secondary text-xs">结构/人物/市场并行</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-gradient-to-r from-brand-amber/5 to-transparent rounded-lg">
+                            <div class="w-8 h-8 rounded-lg bg-brand-amber/10 flex items-center justify-center">
+                                <span class="text-brand-amber">✓</span>
+                            </div>
+                            <div class="text-sm">
+                                <div class="font-semibold">量表评分</div>
+                                <div class="text-text-secondary text-xs">证据锚定、可审计</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="relative">
+                <div class="absolute -top-4 left-8 w-12 h-12 rounded-full bg-gradient-brand flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                    3
+                </div>
+                <div class="feature-card pt-12">
+                    <h3 class="text-2xl font-bold mb-4">获取报告</h3>
+                    <p class="text-text-secondary mb-6">
+                        PDF/Web 查看、分享链接、API 集成
+                    </p>
+                    <!-- Output preview -->
+                    <div class="border border-surface-border rounded-xl p-4 space-y-3">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="font-semibold">评估报告.pdf</span>
+                            <span class="text-brand-purple">2.3 MB</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <button class="px-3 py-2 rounded-lg bg-gradient-brand text-white hover:opacity-90 transition">
+                                下载 PDF
+                            </button>
+                            <button class="px-3 py-2 rounded-lg border border-surface-border hover:border-brand-purple transition">
+                                分享链接
+                            </button>
+                        </div>
+                        <div class="text-xs text-text-secondary">
+                            ✓ 7天有效期 · ✓ 可设置密码
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Rubric-as-Code 演示 - 插入在"Why InkMeter"之后 -->
+<section class="py-32 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-brand-purple/5 via-transparent to-brand-cyan/5"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <!-- Left: Explanation -->
+            <div>
+                <div class="inline-block px-4 py-2 rounded-full bg-brand-purple/10 text-brand-purple text-sm font-semibold mb-6">
+                    核心技术
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    Rubric-as-Code<br>
+                    <span class="text-gradient">让评分标准可编程</span>
+                </h2>
+                <p class="text-xl text-text-secondary mb-8 leading-relaxed">
+                    传统剧本评估依赖专家主观判断，标准模糊、难以复现。<br>
+                    <strong class="text-text-primary">InkMeter 将评分量表代码化</strong>，每一分都有明确规则与证据。
+                </p>
+
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4 group cursor-pointer">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-purple/10 to-brand-cyan/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                            <span class="text-2xl">📝</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold mb-1 group-hover:text-brand-purple transition-colors">YAML 定义量表</h3>
+                            <p class="text-sm text-text-secondary">版本控制、团队协同、分支策略</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 group cursor-pointer">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-purple/10 to-brand-cyan/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                            <span class="text-2xl">🔗</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold mb-1 group-hover:text-brand-purple transition-colors">证据强制锚定</h3>
+                            <p class="text-sm text-text-secondary">无证据上限 6/10，每分都可回溯</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 group cursor-pointer">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-purple/10 to-brand-cyan/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                            <span class="text-2xl">🔄</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold mb-1 group-hover:text-brand-purple transition-colors">迭代优化闭环</h3>
+                            <p class="text-sm text-text-secondary">A/B 测试量表、数据驱动改进</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Code Example -->
+            <div class="relative">
+                <div class="absolute -inset-4 bg-gradient-brand opacity-10 blur-2xl rounded-3xl"></div>
+                <div class="relative bg-gray-900 rounded-2xl p-6 shadow-2xl overflow-hidden">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="flex gap-1.5">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        </div>
+                        <span class="text-gray-400 text-sm ml-2">rubric/structure.yaml</span>
+                    </div>
+
+                    <pre class="text-sm font-mono overflow-x-auto"><code class="language-yaml"><span class="text-purple-400">name</span><span class="text-white">:</span> <span class="text-green-400">"三幕结构完整性"</span>
+<span class="text-purple-400">weight</span><span class="text-white">:</span> <span class="text-cyan-400">0.25</span>
+<span class="text-purple-400">criteria</span><span class="text-white">:</span>
+  <span class="text-white">-</span> <span class="text-purple-400">id</span><span class="text-white">:</span> <span class="text-green-400">act_1_setup</span>
+    <span class="text-purple-400">description</span><span class="text-white">:</span> <span class="text-green-400">"第一幕建立世界观与主角"</span>
+    <span class="text-purple-400">evidence_required</span><span class="text-white">:</span>
+      <span class="text-white">-</span> <span class="text-green-400">"主角出场场次 (0-15%)"</span>
+      <span class="text-white">-</span> <span class="text-green-400">"日常世界描写"</span>
+      <span class="text-white">-</span> <span class="text-green-400">"激励事件 (10-15%)"</span>
+    <span class="text-purple-400">scoring</span><span class="text-white">:</span>
+      <span class="text-cyan-400">10</span><span class="text-white">:</span> <span class="text-green-400">"所有元素清晰 + 引人入胜"</span>
+      <span class="text-cyan-400">8</span><span class="text-white">:</span> <span class="text-green-400">"所有元素齐备"</span>
+      <span class="text-cyan-400">6</span><span class="text-white">:</span> <span class="text-green-400">"缺少 1 项 + 无证据"</span>
+      <span class="text-cyan-400">4</span><span class="text-white">:</span> <span class="text-green-400">"多处缺失"</span></code></pre>
+
+                    <div class="mt-4 flex items-center gap-2 text-xs text-gray-400">
+                        <span class="px-2 py-1 rounded bg-gray-800">可版本控制</span>
+                        <span class="px-2 py-1 rounded bg-gray-800">团队共享</span>
+                        <span class="px-2 py-1 rounded bg-gray-800">可审计</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 对比表格 - 插入在定价之前 -->
+<section class="py-32 bg-surface-card">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-20">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">InkMeter vs 传统方式</h2>
+            <p class="text-xl text-text-secondary">数据说话</p>
+        </div>
+
+        <div class="max-w-5xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <!-- Metric 1 -->
+                <div class="text-center p-8 rounded-2xl bg-gradient-to-br from-brand-purple/5 to-transparent border border-surface-border">
+                    <div class="text-5xl font-bold text-gradient mb-2">95%</div>
+                    <div class="text-sm text-text-secondary mb-4">时间节省</div>
+                    <div class="text-xs text-text-secondary">3天 → 3分钟</div>
+                </div>
+
+                <!-- Metric 2 -->
+                <div class="text-center p-8 rounded-2xl bg-gradient-to-br from-brand-cyan/5 to-transparent border border-surface-border">
+                    <div class="text-5xl font-bold text-gradient mb-2">10/10</div>
+                    <div class="text-sm text-text-secondary mb-4">证据刚性</div>
+                    <div class="text-xs text-text-secondary">每分可追溯</div>
+                </div>
+
+                <!-- Metric 3 -->
+                <div class="text-center p-8 rounded-2xl bg-gradient-to-br from-brand-amber/5 to-transparent border border-surface-border">
+                    <div class="text-5xl font-bold text-gradient mb-2">100%</div>
+                    <div class="text-sm text-text-secondary mb-4">数据安全</div>
+                    <div class="text-xs text-text-secondary">私有部署可选</div>
+                </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="bg-surface-card rounded-2xl border border-surface-border overflow-hidden shadow-xl">
+                <table class="w-full">
+                    <thead class="bg-gradient-to-r from-brand-purple/5 to-brand-cyan/5">
+                        <tr>
+                            <th class="px-6 py-4 text-left font-bold">评估维度</th>
+                            <th class="px-6 py-4 text-center font-bold text-text-secondary">传统人工</th>
+                            <th class="px-6 py-4 text-center font-bold text-brand-purple">InkMeter</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-surface-border">
+                        <tr class="hover:bg-brand-purple/5 transition-colors">
+                            <td class="px-6 py-4 font-medium">完整评估时间</td>
+                            <td class="px-6 py-4 text-center text-text-secondary">2-3 天</td>
+                            <td class="px-6 py-4 text-center text-brand-purple font-bold">3 分钟</td>
+                        </tr>
+                        <tr class="hover:bg-brand-purple/5 transition-colors">
+                            <td class="px-6 py-4 font-medium">评分一致性</td>
+                            <td class="px-6 py-4 text-center text-text-secondary">因人而异</td>
+                            <td class="px-6 py-4 text-center text-brand-purple font-bold">100% 一致</td>
+                        </tr>
+                        <tr class="hover:bg-brand-purple/5 transition-colors">
+                            <td class="px-6 py-4 font-medium">证据可追溯</td>
+                            <td class="px-6 py-4 text-center text-text-secondary">口头描述</td>
+                            <td class="px-6 py-4 text-center text-brand-purple font-bold">场次级锚点</td>
+                        </tr>
+                        <tr class="hover:bg-brand-purple/5 transition-colors">
+                            <td class="px-6 py-4 font-medium">批量处理能力</td>
+                            <td class="px-6 py-4 text-center text-text-secondary">线性增长</td>
+                            <td class="px-6 py-4 text-center text-brand-purple font-bold">并发无上限</td>
+                        </tr>
+                        <tr class="hover:bg-brand-purple/5 transition-colors">
+                            <td class="px-6 py-4 font-medium">量表版本管理</td>
+                            <td class="px-6 py-4 text-center text-text-secondary">无</td>
+                            <td class="px-6 py-4 text-center text-brand-purple font-bold">Git 版本控制</td>
+                        </tr>
+                        <tr class="hover:bg-brand-purple/5 transition-colors">
+                            <td class="px-6 py-4 font-medium">成本 (100 本/年)</td>
+                            <td class="px-6 py-4 text-center text-text-secondary">¥ 300,000+</td>
+                            <td class="px-6 py-4 text-center text-brand-purple font-bold">¥ 71,880</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 使用案例场景 - 插入在对比表格后 -->
+<section class="py-32 relative overflow-hidden">
+    <div class="absolute inset-0 pattern-dots"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-20">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">真实使用场景</h2>
+            <p class="text-xl text-text-secondary">看看谁在用 InkMeter</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Case 1: 影视公司 -->
+            <div class="feature-card">
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-purple/10 to-brand-cyan/10 flex items-center justify-center flex-shrink-0">
+                        <span class="text-4xl">🎬</span>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-2">影视公司 - 项目初筛</h3>
+                        <p class="text-sm text-text-secondary">每月收到 200+ 投稿剧本</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-gradient-to-r from-red-50 to-transparent border-l-4 border-red-500 p-4 rounded">
+                        <div class="font-semibold text-red-700 mb-1">痛点</div>
+                        <p class="text-sm text-text-secondary">人工初筛 3 天/本，积压严重，好项目可能错过</p>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-green-50 to-transparent border-l-4 border-green-500 p-4 rounded">
+                        <div class="font-semibold text-green-700 mb-1">解决方案</div>
+                        <p class="text-sm text-text-secondary">
+                            <strong>批量评估</strong>: 200 本剧本 10 小时内完成初筛<br>
+                            <strong>优先级排序</strong>: 自动标注高潜力项目<br>
+                            <strong>团队协同</strong>: 共享评估结果与备注
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-4 text-sm">
+                        <div class="px-4 py-2 rounded-lg bg-brand-purple/10 text-brand-purple font-semibold">
+                            节省 85% 时间
+                        </div>
+                        <div class="px-4 py-2 rounded-lg bg-brand-cyan/10 text-brand-cyan font-semibold">
+                            零遗漏风险
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case 2: 编剧工作室 -->
+            <div class="feature-card">
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-purple/10 to-brand-cyan/10 flex items-center justify-center flex-shrink-0">
+                        <span class="text-4xl">✍️</span>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-2">编剧工作室 - 创作迭代</h3>
+                        <p class="text-sm text-text-secondary">剧本打磨第 7 稿</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-gradient-to-r from-red-50 to-transparent border-l-4 border-red-500 p-4 rounded">
+                        <div class="font-semibold text-red-700 mb-1">痛点</div>
+                        <p class="text-sm text-text-secondary">无法客观评估改动效果，反复推倒重来</p>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-green-50 to-transparent border-l-4 border-green-500 p-4 rounded">
+                        <div class="font-semibold text-green-700 mb-1">解决方案</div>
+                        <p class="text-sm text-text-secondary">
+                            <strong>版本对比</strong>: V6 vs V7 差分报告<br>
+                            <strong>证据定位</strong>: 精准指出问题场次<br>
+                            <strong>改写建议</strong>: AI 提供具体修改方向
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-4 text-sm">
+                        <div class="px-4 py-2 rounded-lg bg-brand-purple/10 text-brand-purple font-semibold">
+                            迭代周期 -60%
+                        </div>
+                        <div class="px-4 py-2 rounded-lg bg-brand-cyan/10 text-brand-cyan font-semibold">
+                            客观量化反馈
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case 3: 院校机构 -->
+            <div class="feature-card">
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-purple/10 to-brand-cyan/10 flex items-center justify-center flex-shrink-0">
+                        <span class="text-4xl">🎓</span>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-2">影视学院 - 教学辅助</h3>
+                        <p class="text-sm text-text-secondary">120 名学生期末作业</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-gradient-to-r from-red-50 to-transparent border-l-4 border-red-500 p-4 rounded">
+                        <div class="font-semibold text-red-700 mb-1">痛点</div>
+                        <p class="text-sm text-text-secondary">教师精力有限，无法给每位学生详细反馈</p>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-green-50 to-transparent border-l-4 border-green-500 p-4 rounded">
+                        <div class="font-semibold text-green-700 mb-1">解决方案</div>
+                        <p class="text-sm text-text-secondary">
+                            <strong>标准化评估</strong>: 所有学生同一量表<br>
+                            <strong>个性化反馈</strong>: 每人获得详细报告<br>
+                            <strong>教学分析</strong>: 聚合数据发现共性问题
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-4 text-sm">
+                        <div class="px-4 py-2 rounded-lg bg-brand-purple/10 text-brand-purple font-semibold">
+                            覆盖率 100%
+                        </div>
+                        <div class="px-4 py-2 rounded-lg bg-brand-cyan/10 text-brand-cyan font-semibold">
+                            评分公平一致
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case 4: 赛事评审 -->
+            <div class="feature-card">
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-purple/10 to-brand-cyan/10 flex items-center justify-center flex-shrink-0">
+                        <span class="text-4xl">🏆</span>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-2">剧本大赛 - 初赛评审</h3>
+                        <p class="text-sm text-text-secondary">1,500 份参赛作品</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-gradient-to-r from-red-50 to-transparent border-l-4 border-red-500 p-4 rounded">
+                        <div class="font-semibold text-red-700 mb-1">痛点</div>
+                        <p class="text-sm text-text-secondary">评委主观差异大，评审周期长达 3 个月</p>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-green-50 to-transparent border-l-4 border-green-500 p-4 rounded">
+                        <div class="font-semibold text-green-700 mb-1">解决方案</div>
+                        <p class="text-sm text-text-secondary">
+                            <strong>快速初筛</strong>: 1,500 本 2 天完成<br>
+                            <strong>量化排序</strong>: 前 10% 进复赛<br>
+                            <strong>公正透明</strong>: 所有评分可查证据
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-4 text-sm">
+                        <div class="px-4 py-2 rounded-lg bg-brand-purple/10 text-brand-purple font-semibold">
+                            周期缩短 98%
+                        </div>
+                        <div class="px-4 py-2 rounded-lg bg-brand-cyan/10 text-brand-cyan font-semibold">
+                            评审公信力 +++
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 完整 FAQ 替换 -->
+<section id="faq" class="py-32 bg-surface-card">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-20">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">常见问题</h2>
+            <p class="text-xl text-text-secondary">关于 InkMeter 的一切</p>
+        </div>
+
+        <div class="space-y-6">
+            <details class="bg-surface rounded-2xl border border-surface-border p-6 group open:shadow-lg transition-all">
+                <summary class="font-bold text-lg cursor-pointer list-none flex justify-between items-center group-open:text-brand-purple">
+                    <span>InkMeter 如何保证评估准确度?</span>
+                    <span class="text-brand-purple group-open:rotate-180 transition-transform">▼</span>
+                </summary>
+                <div class="mt-6 space-y-4 text-text-secondary">
+                    <p><strong class="text-text-primary">三层保障机制:</strong></p>
+                    <ol class="list-decimal list-inside space-y-2 ml-4">
+                        <li><strong>Rubric-as-Code</strong>: 评分标准代码化,每项规则明确</li>
+                        <li><strong>证据强制锚定</strong>: 无证据上限 6/10,可回溯原文</li>
+                        <li><strong>人工复核入口</strong>: 企业版支持专家介入校准</li>
+                    </ol>
+                    <p class="mt-4 px-4 py-3 bg-brand-purple/5 rounded-lg">
+                        💡 <strong>实测数据</strong>: 与资深编剧评分相关性达 <strong class="text-brand-purple">0.87</strong> (行业领先)
+                    </p>
+                </div>
+            </details>
+
+            <details class="bg-surface rounded-2xl border border-surface-border p-6 group open:shadow-lg transition-all">
+                <summary class="font-bold text-lg cursor-pointer list-none flex justify-between items-center group-open:text-brand-purple">
+                    <span>支持哪些格式? 中文剧本格式是否兼容?</span>
+                    <span class="text-brand-purple group-open:rotate-180 transition-transform">▼</span>
+                </summary>
+                <div class="mt-6 space-y-4 text-text-secondary">
+                    <p><strong class="text-text-primary">全格式支持:</strong></p>
+                    <div class="grid md:grid-cols-2 gap-4 mt-4">
+                        <div class="p-4 bg-gradient-to-r from-brand-purple/5 to-transparent rounded-lg">
+                            <div class="font-semibold mb-2">国际格式</div>
+                            <ul class="text-sm space-y-1">
+                                <li>✓ Final Draft (.fdx)</li>
+                                <li>✓ Fountain (.fountain)</li>
+                                <li>✓ PDF (扫描/文字)</li>
+                                <li>✓ Word (.docx)</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 bg-gradient-to-r from-brand-cyan/5 to-transparent rounded-lg">
+                            <div class="font-semibold mb-2">中文格式</div>
+                            <ul class="text-sm space-y-1">
+                                <li>✓ 分场剧本 (场次/内外景)</li>
+                                <li>✓ 分镜剧本 (镜号/景别)</li>
+                                <li>✓ 文学剧本</li>
+                                <li>✓ 纯文本 (.txt)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p class="mt-4 px-4 py-3 bg-amber-50 border-l-4 border-amber-500 rounded">
+                        ⚠️ <strong>注意</strong>: 手写扫描件需 OCR 预处理,建议上传文字版
+                    </p>
+                </div>
+            </details>
+
+            <details class="bg-surface rounded-2xl border border-surface-border p-6 group open:shadow-lg transition-all">
+                <summary class="font-bold text-lg cursor-pointer list-none flex justify-between items-center group-open:text-brand-purple">
+                    <span>处理速度有多快? 会不会排队?</span>
+                    <span class="text-brand-purple group-open:rotate-180 transition-transform">▼</span>
+                </summary>
+                <div class="mt-6 space-y-4 text-text-secondary">
+                    <p><strong class="text-text-primary">实时处理,无需排队:</strong></p>
+                    <div class="space-y-3 mt-4">
+                        <div class="flex items-center justify-between p-3 bg-surface rounded-lg">
+                            <span>标准长度剧本 (90-120页)</span>
+                            <span class="font-bold text-brand-purple">3-5 分钟</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-surface rounded-lg">
+                            <span>长篇剧本 (120-180页)</span>
+                            <span class="font-bold text-brand-purple">5-8 分钟</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-surface rounded-lg">
+                            <span>批量处理 (10 本)</span>
+                            <span class="font-bold text-brand-purple">并发,总耗时 ~8 分钟</span>
+                        </div>
+                    </div>
+                    <p class="mt-4 px-4 py-3 bg-green-50 border-l-4 border-green-500 rounded">
+                        ✓ <strong>企业版</strong>: 专属算力池,高峰期优先处理
+                    </p>
+                </div>
+            </details>
+
+            <details class="bg-surface rounded-2xl border border-surface-border p-6 group open:shadow-lg transition-all">
+                <summary class="font-bold text-lg cursor-pointer list-none flex justify-between items-center group-open:text-brand-purple">
+                    <span>数据安全如何保障? 会用于 AI 训练吗?</span>
+                    <span class="text-brand-purple group-open:rotate-180 transition-transform">▼</span>
+                </summary>
+                <div class="mt-6 space-y-4 text-text-secondary">
+                    <p><strong class="text-text-primary">四重安全承诺:</strong></p>
+                    <div class="grid md:grid-cols-2 gap-4 mt-4">
+                        <div class="p-4 border-l-4 border-brand-purple bg-brand-purple/5 rounded">
+                            <div class="font-semibold mb-2">🔒 不用于训练</div>
+                            <p class="text-sm">所有上传剧本<strong>绝不</strong>用于模型训练,已写入服务条款</p>
+                        </div>
+                        <div class="p-4 border-l-4 border-brand-cyan bg-brand-cyan/5 rounded">
+                            <div class="font-semibold mb-2">🛡️ 传输加密</div>
+                            <p class="text-sm">TLS 1.3 + AES-256 全链路加密</p>
+                        </div>
+                        <div class="p-4 border-l-4 border-brand-amber bg-brand-amber/5 rounded">
+                            <div class="font-semibold mb-2">📋 访问审计</div>
+                            <p class="text-sm">所有访问记录可追溯,符合 GDPR/CCPA</p>
+                        </div>
+                        <div class="p-4 border-l-4 border-green-500 bg-green-50 rounded">
+                            <div class="font-semibold mb-2">🏢 私有部署</div>
+                            <p class="text-sm">企业版支持本地/私有云,数据不出内网</p>
+                        </div>
+                    </div>
+                    <p class="mt-4 px-4 py-3 bg-blue-50 rounded-lg">
+                        📄 <a href="#" class="text-brand-purple hover:underline font-semibold">查看完整安全白皮书</a>
+                    </p>
+                </div>
+            </details>
+
+            <details class="bg-surface rounded-2xl border border-surface-border p-6 group open:shadow-lg transition-all">
+                <summary class="font-bold text-lg cursor-pointer list-none flex justify-between items-center group-open:text-brand-purple">
+                    <span>可以修改评分标准吗? 如何定制量表?</span>
+                    <span class="text-brand-purple group-open:rotate-180 transition-transform">▼</span>
+                </summary>
+                <div class="mt-6 space-y-4 text-text-secondary">
+                    <p><strong class="text-text-primary">三种定制方案:</strong></p>
+                    <div class="space-y-3 mt-4">
+                        <div class="p-4 bg-surface rounded-xl border border-surface-border">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-gray-100 text-xs font-semibold">基础版</span>
+                                <span class="font-semibold">使用预设量表</span>
+                            </div>
+                            <p class="text-sm">官方维护的通用量表,适合快速上手</p>
+                        </div>
+
+                        <div class="p-4 bg-gradient-to-r from-brand-purple/5 to-transparent rounded-xl border border-brand-purple/20">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-brand-purple text-white text-xs font-semibold">专业版</span>
+                                <span class="font-semibold">自定义权重</span>
+                            </div>
+                            <p class="text-sm">调整各维度权重,保存为团队模板</p>
+                        </div>
+
+                        <div class="p-4 bg-gradient-to-r from-brand-cyan/5 to-transparent rounded-xl border border-brand-cyan/20">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-brand-cyan text-white text-xs font-semibold">企业版</span>
+                                <span class="font-semibold">完全定制</span>
+                            </div>
+                            <p class="text-sm">YAML 编辑量表,版本控制,A/B 测试</p>
+                        </div>
+                    </div>
+                    <p class="mt-4 px-4 py-3 bg-purple-50 rounded-lg">
+                        💡 <strong>示例</strong>: 网剧量表权重"节奏 40%"高于电影量表"深度 30%"
+                    </p>
+                </div>
+            </details>
+
+            <details class="bg-surface rounded-2xl border border-surface-border p-6 group open:shadow-lg transition-all">
+                <summary class="font-bold text-lg cursor-pointer list-none flex justify-between items-center group-open:text-brand-purple">
+                    <span>如何申请内测? 有哪些限制?</span>
+                    <span class="text-brand-purple group-open:rotate-180 transition-transform">▼</span>
+                </summary>
+                <div class="mt-6 space-y-4 text-text-secondary">
+                    <p><strong class="text-text-primary">内测申请流程:</strong></p>
+                    <ol class="list-decimal list-inside space-y-3 ml-4 mt-4">
+                        <li class="pl-2">
+                            <strong>填写申请表</strong>
+                            <p class="text-sm ml-6 mt-1">点击页面"申请内测"按钮,填写简单问卷(机构/用途/月评估量)</p>
+                        </li>
+                        <li class="pl-2">
+                            <strong>审核通过</strong>
+                            <p class="text-sm ml-6 mt-1">3 个工作日内发送邀请码到邮箱</p>
+                        </li>
+                        <li class="pl-2">
+                            <strong>开始使用</strong>
+                            <p class="text-sm ml-6 mt-1">注册账号,输入邀请码,即可上传剧本</p>
+                        </li>
+                    </ol>
+
+                    <div class="mt-6 p-4 bg-gradient-to-r from-green-50 to-transparent border-l-4 border-green-500 rounded-lg">
+                        <div class="font-semibold text-green-700 mb-2">内测福利</div>
+                        <ul class="text-sm space-y-1">
+                            <li>✓ 完全免费 (包含专业版所有功能)</li>
+                            <li>✓ 无评估次数限制</li>
+                            <li>✓ 优先客服支持</li>
+                            <li>✓ 参与产品迭代反馈</li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-4 flex gap-4">
+                        <a href="mailto:hello@inkmeter.ai?subject=内测申请" class="flex-1 px-6 py-3 rounded-xl bg-gradient-brand text-white text-center font-semibold hover:opacity-90 transition">
+                            立即申请
+                        </a>
+                        <a href="#" class="flex-1 px-6 py-3 rounded-xl border-2 border-surface-border text-center font-semibold hover:border-brand-purple transition">
+                            查看演示
+                        </a>
+                    </div>
+                </div>
+            </details>
+        </div>
+    </div>
+</section>

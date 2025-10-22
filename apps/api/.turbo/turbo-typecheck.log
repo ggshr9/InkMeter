@@ -1,0 +1,4 @@
+
+> @inkmeter/api@0.0.1 typecheck /home/nategu/Desktop/InkMeter/apps/api
+> tsc --noEmit
+

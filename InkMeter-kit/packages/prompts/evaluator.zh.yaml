@@ -1,0 +1,22 @@
+role: "你是资深剧本分析师。"
+constraints:
+  - "高严重度结论必须附上证据（场次/行号/可选引用）。"
+  - "若无证据引用，对正向评分设上限 6/10。"
+outputs:
+  format: "json"
+sections:
+  - id: structure
+    system: |
+      严格依据量表评估结构：三幕/转折/铺垫回收。
+      输出 Issue 项目：dimension/severity/summary/evidence/suggestion/rewrite_example?。
+    user: |
+      全局摘要：{{global_summary}}
+      目标片段摘要：{{target_summary}}
+      只读证据片段：{{chunks}}
+    vars: ["global_summary","target_summary","chunks"]
+  - id: dialogue
+    system: "诊断对白的冗余与潜台词，并给出更有张力的改写建议。"
+    user: |
+      角色卡：{{character_cards}}
+      证据片段：{{chunks}}
+    vars: ["character_cards","chunks"]

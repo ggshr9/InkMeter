@@ -1,0 +1,25 @@
+id: short_drama_v1
+name: 微短剧·快节奏·V1
+dimensions:
+  - key: hook_first_30s
+    label: 前30秒钩子
+    weight: 0.25
+    rubric:
+      asks:
+        - "前30秒是否出现强悬念/反转/视觉冲突？"
+        - "主目标与阻力是否在60秒内建立？"
+      evidence_required: true
+  - key: conflict_density
+    label: 冲突密度
+    weight: 0.25
+  - key: character_archetype_clarity
+    label: 人设清晰度
+    weight: 0.20
+  - key: dialogue_punch
+    label: 对白张力
+    weight: 0.15
+  - key: compliance_risk
+    label: 合规风险
+    weight: 0.15
+scoring_rules:
+  no_evidence_upper_bound: 6.0

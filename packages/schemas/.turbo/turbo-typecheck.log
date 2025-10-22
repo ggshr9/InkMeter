@@ -1,0 +1,4 @@
+
+> @inkmeter/schemas@0.0.1 typecheck /home/nategu/Desktop/InkMeter/packages/schemas
+> tsc --noEmit
+
