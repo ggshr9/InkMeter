@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InkMeter - 证据驱动的剧本评估引擎</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .browser-window {
+            background: linear-gradient(to bottom, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .browser-header {
+            background: rgba(30, 41, 59, 0.95);
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .radial-gradient-blue {
+            background: radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.15), transparent 50%);
+        }
+
+        .radial-gradient-purple {
+            background: radial-gradient(circle at 80% 50%, rgba(139, 92, 246, 0.15), transparent 50%);
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 16px;
+        }
+
+        .user-story-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .user-story-card:hover {
+            border-color: rgba(139, 92, 246, 0.4);
+            transform: translateY(-4px);
+        }
+
+        .user-story-card .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background: rgba(30, 41, 59, 0.9);
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 16px;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .comparison-table tr:hover {
+            background: rgba(30, 41, 59, 0.5);
+        }
+
+        .pricing-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 12px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card.recommended {
+            border: 2px solid #8b5cf6;
+            transform: scale(1.05);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(139, 92, 246, 0.4);
+        }
+
+        .trust-item {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .trust-item .icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .faq-item {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .faq-item h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #a78bfa;
+        }
+
+        .beta-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .important-note {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 24px;
+        }
+
+        .important-note h4 {
+            color: #fca5a5;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/50 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold gradient-text">InkMeter</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="text-gray-300 hover:text-white transition">功能</a>
+                    <a href="#how-it-works" class="text-gray-300 hover:text-white transition">工作原理</a>
+                    <a href="#pricing" class="text-gray-300 hover:text-white transition">价格</a>
+                    <a href="#faq" class="text-gray-300 hover:text-white transition">FAQ</a>
+                    <button class="px-6 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full font-semibold hover:shadow-lg hover:shadow-purple-500/50 transition">
+                        免费试用
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 overflow-hidden">
+        <div class="radial-gradient-blue absolute inset-0"></div>
+        <div class="radial-gradient-purple absolute inset-0"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center mb-12">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                    证据驱动的<br/>
+                    <span class="gradient-text">剧本评估引擎</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                    3 分钟生成可执行的评估报告<br/>
+                    <span class="text-purple-400 font-semibold">每条结论都有证据锚点</span>，一键跳转至剧本原文
+                </p>
+                <div class="flex justify-center gap-4 mb-12">
+                    <button class="px-8 py-4 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full font-bold text-lg hover:shadow-lg hover:shadow-purple-500/50 transition">
+                        立即开始
+                    </button>
+                    <button class="px-8 py-4 glass-card rounded-full font-bold text-lg hover:border-purple-500/50 transition">
+                        查看演示
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="browser-window max-w-5xl mx-auto">
+                <div class="browser-header">
+                    <div class="flex items-center gap-1.5">
+                        <span class="inline-block h-2.5 w-2.5 rounded-full bg-red-500"></span>
+                        <span class="inline-block h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+                        <span class="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+                    </div>
+                </div>
+                <div class="bg-slate-900 p-8">
+                    <img src="docs/images/hero.png" alt="InkMeter 产品演示" class="w-full h-auto object-cover rounded-lg shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <section class="py-16 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="trust-item">
+                    <div class="icon">🔒</div>
+                    <h4 class="font-semibold text-lg mb-2">默认不用于训练</h4>
+                    <p class="text-sm text-gray-400">您的剧本不会被用于模型训练，数据安全可控</p>
+                </div>
+                <div class="trust-item">
+                    <div class="icon">🔐</div>
+                    <h4 class="font-semibold text-lg mb-2">访问权限控制</h4>
+                    <p class="text-sm text-gray-400">团队版支持细粒度权限管理，数据隔离</p>
+                </div>
+                <div class="trust-item">
+                    <div class="icon">📍</div>
+                    <h4 class="font-semibold text-lg mb-2">证据锚点</h4>
+                    <p class="text-sm text-gray-400">每条结论都可追溯到具体场景/台词</p>
+                </div>
+                <div class="trust-item">
+                    <div class="icon">📋</div>
+                    <h4 class="font-semibold text-lg mb-2">标准可审计</h4>
+                    <p class="text-sm text-gray-400">Rubric-as-Code，评估标准透明、可版本管理</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-20 relative">
+        <div class="radial-gradient-blue absolute inset-0"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    如何工作
+                </h2>
+                <p class="text-xl text-gray-400">
+                    3 步完成专业剧本评估
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-card rounded-2xl p-8 text-center">
+                    <div class="step-number">1</div>
+                    <h3 class="text-2xl font-bold mb-4">上传剧本</h3>
+                    <p class="text-gray-400 mb-4">支持多种格式</p>
+                    <div class="text-sm text-gray-500 space-y-1">
+                        <p>✓ FDX (Final Draft)</p>
+                        <p>✓ Fountain</p>
+                        <p>✓ DOCX / TXT / PDF</p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 text-center">
+                    <div class="step-number">2</div>
+                    <h3 class="text-2xl font-bold mb-4">自动分析</h3>
+                    <p class="text-gray-400 mb-4">AI 驱动的多维度评估</p>
+                    <div class="text-sm text-gray-500 space-y-1">
+                        <p>✓ 故事结构分析</p>
+                        <p>✓ 人物弧光追踪</p>
+                        <p>✓ 市场化评分</p>
+                        <p>✓ 情绪曲线绘制</p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 text-center">
+                    <div class="step-number">3</div>
+                    <h3 class="text-2xl font-bold mb-4">生成报告</h3>
+                    <p class="text-gray-400 mb-4">可执行的改进建议</p>
+                    <div class="text-sm text-gray-500 space-y-1">
+                        <p>✓ 证据锚点定位</p>
+                        <p>✓ 问题场景高亮</p>
+                        <p>✓ 具体改进建议</p>
+                        <p>✓ 导出分享报告</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Story Cards -->
+    <section class="py-20 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    谁在使用 InkMeter
+                </h2>
+                <p class="text-xl text-gray-400">
+                    为不同场景提供专业解决方案
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="user-story-card">
+                    <span class="badge">核心用户</span>
+                    <h4 class="text-2xl font-bold mb-3">制作公司/开发制片</h4>
+                    <p class="text-gray-400 mb-4">
+                        <strong>场景：</strong>每月收到 50+ 剧本投递，需要快速筛选有潜力的项目
+                    </p>
+                    <p class="text-purple-400 font-semibold mb-3">
+                        💰 ROI：筛选效率提升 10 倍，成本降低 95%
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li>✓ 3 分钟完成初筛，快速识别问题剧本</li>
+                        <li>✓ 证据锚点让决策可追溯，降低误判风险</li>
+                        <li>✓ 团队协作功能支持多人评审</li>
+                    </ul>
+                </div>
+
+                <div class="user-story-card">
+                    <span class="badge">核心用户</span>
+                    <h4 class="text-2xl font-bold mb-3">赛事/大赛组织方</h4>
+                    <p class="text-gray-400 mb-4">
+                        <strong>场景：</strong>需要为数百个参赛剧本提供标准化、可追溯的评审
+                    </p>
+                    <p class="text-purple-400 font-semibold mb-3">
+                        💰 ROI：评审成本降低 80%，评审周期缩短 70%
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li>✓ Rubric-as-Code 确保评审标准统一</li>
+                        <li>✓ 证据锚点让评审结果可公示、可申诉</li>
+                        <li>✓ 批量处理大量参赛作品</li>
+                    </ul>
+                </div>
+
+                <div class="user-story-card">
+                    <h4 class="text-2xl font-bold mb-3">职业编剧</h4>
+                    <p class="text-gray-400 mb-4">
+                        <strong>场景：</strong>需要在交稿前自查剧本质量，减少返工
+                    </p>
+                    <p class="text-purple-400 font-semibold mb-3">
+                        💰 ROI：减少 50% 的返工时间，提升作品竞争力
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li>✓ 发现结构性问题和逻辑漏洞</li>
+                        <li>✓ 版本对比功能跟踪修改效果</li>
+                        <li>✓ 市场化评分帮助定位作品竞争力</li>
+                    </ul>
+                </div>
+
+                <div class="user-story-card">
+                    <h4 class="text-2xl font-bold mb-3">影视院校</h4>
+                    <p class="text-gray-400 mb-4">
+                        <strong>场景：</strong>需要为学生作业提供细致、可追溯的反馈
+                    </p>
+                    <p class="text-purple-400 font-semibold mb-3">
+                        💰 ROI：教师批改效率提升 5 倍，学生反馈质量提升
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li>✓ 证据锚点让学生清楚了解问题所在</li>
+                        <li>✓ 批量评估学生作业</li>
+                        <li>✓ 帮助学生建立专业评估思维</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Tables -->
+    <section class="py-20 relative">
+        <div class="radial-gradient-purple absolute inset-0"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    为什么选择 InkMeter
+                </h2>
+            </div>
+
+            <!-- vs ChatGPT -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold mb-6 text-center">InkMeter vs 通用 AI（如 ChatGPT）</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th class="w-1/3">维度</th>
+                            <th class="w-1/3">通用 AI（ChatGPT 等）</th>
+                            <th class="w-1/3 text-purple-400">InkMeter</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>证据追溯</strong></td>
+                            <td>❌ 多为自由文本，无锚点</td>
+                            <td class="text-purple-400">✅ 结论必须附场/行/引用锚点</td>
+                        </tr>
+                        <tr>
+                            <td><strong>评估标准</strong></td>
+                            <td>❌ 黑盒，标准不透明</td>
+                            <td class="text-purple-400">✅ Rubric-as-Code，标准可审计</td>
+                        </tr>
+                        <tr>
+                            <td><strong>幻觉问题</strong></td>
+                            <td>❌ 常编造场景/台词</td>
+                            <td class="text-purple-400">✅ RAG 技术，只读必要段落</td>
+                        </tr>
+                        <tr>
+                            <td><strong>专业性</strong></td>
+                            <td>❌ 通用模型，缺乏影视专业知识</td>
+                            <td class="text-purple-400">✅ 专为剧本评估优化</td>
+                        </tr>
+                        <tr>
+                            <td><strong>数据安全</strong></td>
+                            <td>⚠️ 可能用于训练</td>
+                            <td class="text-purple-400">✅ 默认不用于训练</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- vs Human Coverage -->
+            <div>
+                <h3 class="text-2xl font-bold mb-6 text-center">InkMeter vs 人工覆盖读本</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th class="w-1/3">维度</th>
+                            <th class="w-1/3">人工覆盖读本</th>
+                            <th class="w-1/3 text-purple-400">InkMeter</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>速度/成本</strong></td>
+                            <td>❌ 慢（2-3 周）、成本高（¥5000+）</td>
+                            <td class="text-purple-400">✅ 分钟级、成本可控（¥199）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>覆盖面</strong></td>
+                            <td>⚠️ 受主观经验影响，可能遗漏</td>
+                            <td class="text-purple-400">✅ 全文扫描，覆盖所有场景</td>
+                        </tr>
+                        <tr>
+                            <td><strong>标准一致性</strong></td>
+                            <td>❌ 依赖个人经验，标准不一</td>
+                            <td class="text-purple-400">✅ Rubric 保证标准统一</td>
+                        </tr>
+                        <tr>
+                            <td><strong>主观性</strong></td>
+                            <td>⚠️ 个人偏好影响大</td>
+                            <td class="text-purple-400">✅ 数据+标准驱动，减少主观偏差</td>
+                        </tr>
+                        <tr>
+                            <td><strong>定位</strong></td>
+                            <td>✅ 适合精读、战略决策</td>
+                            <td class="text-purple-400">✅ 适合初筛、问题发现</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="text-center text-gray-400 mt-6">
+                    💡 <strong>建议：</strong>InkMeter 用于初筛和问题发现，人工覆盖用于精读和战略决策
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Showcase -->
+    <section id="features" class="py-20 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    核心功能
+                </h2>
+                <p class="text-xl text-gray-400">
+                    专为剧本评估打造的专业工具
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+                <!-- Evidence Anchors -->
+                <div class="browser-window">
+                    <div class="browser-header">
+                        <div class="flex items-center gap-1.5">
+                            <span class="inline-block h-2.5 w-2.5 rounded-full bg-red-500"></span>
+                            <span class="inline-block h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+                            <span class="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-slate-900">
+                        <div class="mb-6">
+                            <h3 class="text-2xl font-bold mb-2">📍 证据锚点</h3>
+                            <p class="text-gray-400">每条结论都可追溯到具体场景和台词</p>
+                        </div>
+                        <video autoplay loop muted playsinline preload="auto" class="h-full w-full object-cover rounded-lg">
+                            <source src="docs/videos/eval.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+
+                <!-- Rubric as Code -->
+                <div class="browser-window">
+                    <div class="browser-header">
+                        <div class="flex items-center gap-1.5">
+                            <span class="inline-block h-2.5 w-2.5 rounded-full bg-red-500"></span>
+                            <span class="inline-block h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+                            <span class="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-slate-900">
+                        <div class="mb-6">
+                            <h3 class="text-2xl font-bold mb-2">📋 Rubric-as-Code</h3>
+                            <p class="text-gray-400">评估标准透明、可审计、可版本管理</p>
+                        </div>
+                        <video autoplay loop muted playsinline preload="auto" class="h-full w-full object-cover rounded-lg">
+                            <source src="docs/videos/pitch-deck.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-2xl p-6">
+                    <img src="docs/cards/scores.png" alt="市场化评分" class="w-full h-auto mb-4 rounded-lg">
+                    <h3 class="text-xl font-bold mb-2">市场化评分<span class="beta-badge">Beta</span></h3>
+                    <p class="text-gray-400 text-sm">
+                        多维度市场潜力分析，帮助发现结构性问题
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                    <img src="docs/cards/emotion.png" alt="故事结构分析" class="w-full h-auto mb-4 rounded-lg">
+                    <h3 class="text-xl font-bold mb-2">故事结构分析</h3>
+                    <p class="text-gray-400 text-sm">
+                        情绪曲线、节奏分析、三幕式结构检测
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                    <img src="docs/cards/scenes.png" alt="场景引用定位" class="w-full h-auto mb-4 rounded-lg">
+                    <h3 class="text-xl font-bold mb-2">场景引用定位</h3>
+                    <p class="text-gray-400 text-sm">
+                        一键跳转到问题场景，快速定位需要改进的地方
+                    </p>
+                </div>
+            </div>
+
+            <!-- Market Scoring Important Note -->
+            <div class="important-note mt-8">
+                <h4>⚠️ 关于"市场化评分"的重要说明</h4>
+                <p class="text-gray-300 mb-2">
+                    <strong>这是对比/发现问题的工具</strong>，<strong>并非票房预测</strong>。
+                </p>
+                <ul class="text-sm text-gray-400 space-y-1">
+                    <li>✓ 用于发现结构性问题、节奏失衡、人物单薄等问题</li>
+                    <li>✓ 用于横向对比不同剧本的市场化程度</li>
+                    <li>✗ 不应作为项目立项的唯一依据</li>
+                    <li>✗ 不保证高分=高票房</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-20 relative">
+        <div class="radial-gradient-blue absolute inset-0"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    定价方案
+                </h2>
+                <p class="text-xl text-gray-400">
+                    选择适合您的方案
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="pricing-card">
+                    <h3 class="text-2xl font-bold mb-4">单次版</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">¥199</span>
+                        <span class="text-gray-400">/次</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 text-sm text-gray-400">
+                        <li>✅ <strong>1 个剧本</strong></li>
+                        <li>✅ 所有基础评估功能</li>
+                        <li>✅ 证据锚点</li>
+                        <li>✅ 导出 PDF 报告</li>
+                        <li>❌ 版本对比</li>
+                        <li>❌ 改写建议</li>
+                    </ul>
+                    <button class="w-full px-6 py-3 glass-card rounded-full font-semibold hover:border-purple-500/50 transition">
+                        立即购买
+                    </button>
+                </div>
+
+                <div class="pricing-card recommended">
+                    <div class="text-center mb-4">
+                        <span class="inline-block px-3 py-1 bg-purple-500 rounded-full text-xs font-bold">推荐</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">专业版</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">¥199</span>
+                        <span class="text-gray-400">/月</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 text-sm text-gray-400">
+                        <li>✅ <strong>3 个剧本/月</strong></li>
+                        <li>✅ 所有基础评估功能</li>
+                        <li>✅ 证据锚点</li>
+                        <li>✅ <strong>版本对比</strong></li>
+                        <li>✅ <strong>改写建议</strong></li>
+                        <li>✅ 优先处理</li>
+                    </ul>
+                    <button class="w-full px-6 py-3 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full font-bold hover:shadow-lg hover:shadow-purple-500/50 transition">
+                        立即订阅
+                    </button>
+                </div>
+
+                <div class="pricing-card">
+                    <h3 class="text-2xl font-bold mb-4">团队版</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">¥999</span>
+                        <span class="text-gray-400">/月</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 text-sm text-gray-400">
+                        <li>✅ <strong>20 个剧本/月</strong></li>
+                        <li>✅ <strong>5 个席位</strong></li>
+                        <li>✅ 专业版所有功能</li>
+                        <li>✅ <strong>协作功能</strong></li>
+                        <li>✅ <strong>权限管理</strong></li>
+                        <li>✅ 团队分析看板</li>
+                    </ul>
+                    <button class="w-full px-6 py-3 glass-card rounded-full font-semibold hover:border-purple-500/50 transition">
+                        联系我们
+                    </button>
+                </div>
+
+                <div class="pricing-card">
+                    <h3 class="text-2xl font-bold mb-4">企业版</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">定制</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 text-sm text-gray-400">
+                        <li>✅ <strong>不限剧本数</strong></li>
+                        <li>✅ <strong>不限席位</strong></li>
+                        <li>✅ 团队版所有功能</li>
+                        <li>✅ <strong>私有部署</strong></li>
+                        <li>✅ <strong>自定义 Rubric</strong></li>
+                        <li>✅ 专属技术支持</li>
+                    </ul>
+                    <button class="w-full px-6 py-3 glass-card rounded-full font-semibold hover:border-purple-500/50 transition">
+                        联系我们
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20 bg-slate-900/50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    常见问题
+                </h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="faq-item">
+                    <h4>1. InkMeter 能替代人工覆盖读本吗？</h4>
+                    <p class="text-gray-400">
+                        <strong>不能完全替代，但可以互补。</strong>InkMeter 适合<strong>初筛和问题发现</strong>（3 分钟完成），人工覆盖适合<strong>精读和战略决策</strong>。建议组合使用：先用 InkMeter 快速筛选，对通过初筛的剧本再进行人工精读。
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>2. "证据锚点"是什么？有什么用？</h4>
+                    <p class="text-gray-400">
+                        <strong>证据锚点</strong>是 InkMeter 的核心功能：每条评估结论都会附上<strong>场次/行号/原文引用</strong>，点击即可跳转到剧本中的具体位置。这让评估结果<strong>可验证、可追溯</strong>，避免了通用 AI 常见的"凭空编造"问题。
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>3. Rubric-as-Code 是什么意思？</h4>
+                    <p class="text-gray-400">
+                        <strong>Rubric-as-Code</strong>是指将评估标准写成<strong>结构化的 YAML/JSON 文件</strong>，类似代码一样可以<strong>版本管理、审计和复用</strong>。这确保了评估标准透明、一致，不会因为"黑盒 AI"而产生不可解释的结果。
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>4. 市场化评分准确吗？能预测票房吗？</h4>
+                    <p class="text-gray-400">
+                        <strong>不能预测票房。</strong>市场化评分是<strong>对比工具</strong>，用于：<br/>
+                        ✓ 发现结构性问题（如节奏失衡、人物单薄）<br/>
+                        ✓ 横向对比不同剧本的市场化程度<br/>
+                        ✗ 不应作为项目立项的唯一依据<br/>
+                        ✗ 不保证高分=高票房
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>5. 我的剧本会被用于训练吗？</h4>
+                    <p class="text-gray-400">
+                        <strong>默认不会。</strong>InkMeter 默认不使用用户上传的剧本进行模型训练。企业版还支持<strong>私有部署</strong>，数据完全不出您的服务器。
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>6. 支持哪些剧本格式？</h4>
+                    <p class="text-gray-400">
+                        支持主流格式：<strong>FDX (Final Draft)</strong>、<strong>Fountain</strong>、<strong>DOCX</strong>、<strong>TXT</strong>、<strong>PDF</strong>。其中 FDX 和 Fountain 格式可以获得最精确的场景/行号定位。
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>7. 团队版的协作功能包括什么？</h4>
+                    <p class="text-gray-400">
+                        团队版包括：<br/>
+                        ✓ <strong>多人权限管理</strong>（只读/评论/编辑）<br/>
+                        ✓ <strong>评审协作</strong>（多人评审同一剧本）<br/>
+                        ✓ <strong>团队分析看板</strong>（查看团队评审统计）<br/>
+                        ✓ <strong>数据隔离</strong>（不同项目数据隔离）
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 relative">
+        <div class="radial-gradient-purple absolute inset-0"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                准备好开始了吗？
+            </h2>
+            <p class="text-xl text-gray-300 mb-8">
+                3 分钟生成专业剧本评估报告，每条结论都有证据锚点
+            </p>
+            <div class="flex justify-center gap-4">
+                <button class="px-8 py-4 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full font-bold text-lg hover:shadow-lg hover:shadow-purple-500/50 transition">
+                    免费试用
+                </button>
+                <button class="px-8 py-4 glass-card rounded-full font-bold text-lg hover:border-purple-500/50 transition">
+                    联系销售
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <span class="text-2xl font-bold gradient-text">InkMeter</span>
+                    <p class="text-gray-400 text-sm mt-4">
+                        证据驱动的剧本评估引擎
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">产品</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#features" class="hover:text-white transition">功能</a></li>
+                        <li><a href="#how-it-works" class="hover:text-white transition">工作原理</a></li>
+                        <li><a href="#pricing" class="hover:text-white transition">价格</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">资源</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">文档</a></li>
+                        <li><a href="#faq" class="hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white transition">博客</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">联系</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">关于我们</a></li>
+                        <li><a href="#" class="hover:text-white transition">联系方式</a></li>
+                        <li><a href="#" class="hover:text-white transition">隐私政策</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-12 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2024 InkMeter. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
